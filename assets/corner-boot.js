@@ -20,6 +20,6 @@
     gl = false;
   }
   if (!gl) { settled(); return; }
-  var src = '/assets/' + 'corner-scene.min.js';
+  var src = '/axiel-festive-preview/assets/' + 'corner-scene.min.js';
   import(src).then(settled, settled);
 })();

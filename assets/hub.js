@@ -3,8 +3,8 @@ var DATA = {
     "name": "AXIEL",
     "code": "ATL-00000",
     "updated": "2026-11-10",
-    "logo": "/assets/brand/axiel-wordmark-ink.png",
-    "logoOnDark": "/assets/brand/axiel-wordmark-reverse.png"
+    "logo": "/axiel-festive-preview/assets/brand/axiel-wordmark-ink.png",
+    "logoOnDark": "/axiel-festive-preview/assets/brand/axiel-wordmark-reverse.png"
   },
   "theme": {
     "ink": "#0B0B0C",
@@ -70,25 +70,25 @@ var DATA = {
         {
           "name": "Wordmark",
           "use": "On cream and light backgrounds",
-          "file": "/assets/brand/axiel-wordmark-ink.png",
+          "file": "/axiel-festive-preview/assets/brand/axiel-wordmark-ink.png",
           "bg": "#F2EFE9"
         },
         {
           "name": "Wordmark, reversed",
           "use": "On ink and dark backgrounds",
-          "file": "/assets/brand/axiel-wordmark-reverse.png",
+          "file": "/axiel-festive-preview/assets/brand/axiel-wordmark-reverse.png",
           "bg": "#0B0B0C"
         },
         {
           "name": "Symbol",
           "use": "Small spaces and profile pictures",
-          "file": "/assets/brand/axiel-symbol-ink.png",
+          "file": "/axiel-festive-preview/assets/brand/axiel-symbol-ink.png",
           "bg": "#D6D2C8"
         },
         {
           "name": "Symbol, reversed",
           "use": "Small spaces on dark backgrounds",
-          "file": "/assets/brand/axiel-symbol-reverse.png",
+          "file": "/axiel-festive-preview/assets/brand/axiel-symbol-reverse.png",
           "bg": "#1D1D1F"
         }
       ],
@@ -213,22 +213,22 @@ var DATA = {
         {
           "name": "Wordmark",
           "detail": "PNG, for cream and light backgrounds",
-          "file": "/assets/brand/axiel-wordmark-ink.png"
+          "file": "/axiel-festive-preview/assets/brand/axiel-wordmark-ink.png"
         },
         {
           "name": "Wordmark, reversed",
           "detail": "PNG, for ink and dark backgrounds",
-          "file": "/assets/brand/axiel-wordmark-reverse.png"
+          "file": "/axiel-festive-preview/assets/brand/axiel-wordmark-reverse.png"
         },
         {
           "name": "Symbol",
           "detail": "PNG, for small spaces",
-          "file": "/assets/brand/axiel-symbol-ink.png"
+          "file": "/axiel-festive-preview/assets/brand/axiel-symbol-ink.png"
         },
         {
           "name": "Symbol, reversed",
           "detail": "PNG, for small spaces on dark backgrounds",
-          "file": "/assets/brand/axiel-symbol-reverse.png"
+          "file": "/axiel-festive-preview/assets/brand/axiel-symbol-reverse.png"
         }
       ]
     }
@@ -635,7 +635,7 @@ function mount(document, window, DATA) {
       ]),
       h('div', { class: 'footer-credit-row' }, [
         h('a', { class: 'axiel-credit', href: f.studioUrl, target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Client hub by Axiel, built on Atlas OS' }, [
-          h('img', { src: '/assets/brand/axiel-symbol-ink.png', alt: '', width: 300, height: 300, loading: 'lazy', decoding: 'async', 'aria-hidden': 'true' }),
+          h('img', { src: '/axiel-festive-preview/assets/brand/axiel-symbol-ink.png', alt: '', width: 300, height: 300, loading: 'lazy', decoding: 'async', 'aria-hidden': 'true' }),
           h('span', { class: 'axiel-credit-copy' }, [
             h('span', { class: 'axiel-credit-label', text: 'Client hub by' }),
             h('span', { class: 'axiel-credit-brand' }, [f.studio + ' ', h('b', { text: '/ ' + f.system })])
@@ -834,7 +834,7 @@ if (frame) {
     var win = frame.contentWindow;
     if (started || !doc || !doc.body || doc.location.href !== 'about:srcdoc') return;
     started = true;
-    var cssHref = frame.getAttribute('data-src-css') || '/assets/hub.css';
+    var cssHref = frame.getAttribute('data-src-css') || '/axiel-festive-preview/assets/hub.css';
     var go = function () {
       var holder = doc.createElement('div');
       holder.id = 'hub';

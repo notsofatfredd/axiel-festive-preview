@@ -28,7 +28,7 @@
     var t = new Date(Date.now() + 7200000);
     var mo = m ? +m[2] - 1 : t.getUTCMonth();
     var d = m ? +m[3] : t.getUTCDate();
-    if ((mo === 11 && d === 31) || (mo === 0 && d <= 2)) import('/assets/new-year.min.js').catch(function () {});
+    if ((mo === 11 && d === 31) || (mo === 0 && d <= 2)) import('/axiel-festive-preview/assets/new-year.min.js').catch(function () {});
   })();
 
   if (slow || !gl) {
@@ -43,7 +43,7 @@
     root.classList.add('scene-settled');
     window.dispatchEvent(new Event('scene-settled'));
   }
-  import('/assets/home-scene.min.js').then(function () {
+  import('/axiel-festive-preview/assets/home-scene.min.js').then(function () {
     /* scene.js sets no-gl itself if the renderer fails to start. */
     if (root.classList.contains('no-gl')) showStill();
     settled();
