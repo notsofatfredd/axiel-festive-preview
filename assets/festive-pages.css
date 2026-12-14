@@ -1,0 +1,147 @@
+/* The inner pages' seasonal touches (festive-pages.js). Nothing here exists outside 1 Dec to 6 Jan. */
+
+/* A bulb: a dark socket and a glass drop. Unlit glass is pale and clouded; lit, it glows its own colour. */
+.fp-bulb {
+  position: absolute;
+  width: 12px;
+  height: 18px;
+  pointer-events: none;
+  --lit: 0;
+}
+.fp-bulb::before {
+  content: "";
+  position: absolute;
+  left: 3.5px;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #2a2620;
+}
+.fp-bulb::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4.5px;
+  width: 12px;
+  height: 13.5px;
+  border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+  background: radial-gradient(circle at 38% 32%, #fff 0 12%, color-mix(in srgb, var(--glass) calc(35% + var(--lit) * 65%), #e9e5dc) 46%, color-mix(in srgb, var(--glass) calc(55% + var(--lit) * 45%), #b9b3a6) 100%);
+  box-shadow: 0 0 0 .5px rgba(42, 38, 32, .35), 0 0 calc(var(--lit) * 18px) calc(var(--lit) * 4px) color-mix(in srgb, var(--glass) 70%, transparent);
+  transition: box-shadow .35s var(--ease, ease), background .35s var(--ease, ease);
+}
+.fp-bulb.is-on, .fp-bulb.is-hover, .fp-bulb.is-testing { --lit: 1; }
+.fp-eve.fp-night .fp-bulb, .fp-new .fp-bulb { --lit: .8; }
+.fp-eve.fp-night .fp-bulb::after { animation: fp-chase 3.6s calc(var(--n) * -.6s) infinite; }
+.fp-bulb.is-testing::after { animation: fp-test 1.4s steps(1) 1; }
+@keyframes fp-chase { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(.55); } }
+@keyframes fp-test { 0% { filter: brightness(1.1); } 15% { filter: brightness(.4); } 30% { filter: brightness(1.15); } 45% { filter: brightness(.5); } 60%, 100% { filter: none; } }
+
+/* Services: a wire drops down the left of the contents, a bulb at each service. */
+.fp-strand { position: relative; }
+.fp-strand .fp-drop {
+  position: absolute;
+  left: -22px;
+  top: .2rem;
+  bottom: .9rem;
+  width: 1px;
+  background: #2a2620;
+  opacity: .55;
+}
+.fp-strand li { position: relative; }
+.fp-strand .fp-bulb { left: -28px; top: calc(.4rem + 4px); }
+
+/* Start a job: three bulbs on a short wire over the fields reading. */
+.fp-row {
+  position: relative;
+  display: block;
+  width: 84px;
+  height: 26px;
+  margin: 0 0 .5rem;
+  border-top: 1px solid rgba(42, 38, 32, .55);
+  border-radius: 0 0 50% 50% / 0 0 10px 10px;
+}
+.fp-row .fp-bulb:nth-child(1) { left: 8px; top: 2px; }
+.fp-row .fp-bulb:nth-child(2) { left: 36px; top: 7px; }
+.fp-row .fp-bulb:nth-child(3) { left: 64px; top: 2px; }
+.fp-row.is-all .fp-bulb::after { animation: fp-chase 1.8s calc(var(--n) * -.5s) infinite; }
+
+/* Sent: the sparks' canvas, over everything, never in the way. */
+.fp-sparks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+
+/* Privacy: the reading the season adds, and the snow below the readings. */
+.fp-reading { color: #5f7f9b; }
+.fp-colsnow {
+  position: absolute;
+  left: -1rem;
+  top: calc(100% + .6rem);
+  width: calc(100% + 2rem);
+  height: 55vh;
+  pointer-events: none;
+}
+
+/* Frost: a crust along a top edge, frost white with a cool rim and a soft shadow so it reads on cream. */
+.fp-frost {
+  position: absolute;
+  left: 0;
+  top: -9px;
+  width: 100%;
+  height: 10px;
+  pointer-events: none;
+  fill: #f6f9fc;
+  filter: drop-shadow(0 1px 0 rgba(104, 134, 162, .7)) drop-shadow(0 2px 3px rgba(15, 23, 42, .15));
+}
+.page-title .fp-frost { top: -2px; height: 14px; width: min(100%, 9.4em); }
+.fp-melt .fp-frost { opacity: .7; }
+
+/* Not found: a drift along the foot of the window, and footprints walking off it. */
+.fp-drift {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 38px;
+  z-index: 0;
+  pointer-events: none;
+  fill: #f6f9fc;
+  filter: drop-shadow(0 -1px 0 rgba(104, 134, 162, .55)) drop-shadow(0 -3px 6px rgba(15, 23, 42, .08));
+}
+.fp-melt .fp-drift { opacity: .55; }
+.fp-steps { position: fixed; left: 0; right: 0; bottom: 0; height: 38px; z-index: 0; pointer-events: none; }
+.fp-step {
+  position: absolute;
+  width: 6px;
+  height: 10px;
+  border-radius: 50% 50% 45% 45%;
+  background: rgba(104, 134, 162, .4);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, .25);
+  transform: rotate(-78deg);
+}
+.notfound .foot, .notfound main { position: relative; z-index: 1; }
+
+/* Client area: the code field frosted over; it clears as the code is typed. */
+.fp-field { position: relative; }
+.fp-pane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48px;
+  pointer-events: none;
+  --thaw: 0;
+  opacity: calc((1 - var(--thaw)) * .9);
+  transition: opacity .5s var(--ease, ease);
+  background:
+    radial-gradient(circle at 12% 70%, rgba(255, 255, 255, .9) 0 2px, transparent 3px),
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .8) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 63% 64%, rgba(255, 255, 255, .85) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 38%, rgba(255, 255, 255, .8) 0 1.5px, transparent 2.5px),
+    linear-gradient(to top, rgba(205, 222, 236, .75), rgba(232, 240, 247, .35) 70%, rgba(242, 239, 233, 0));
+  border-bottom: 1px solid rgba(104, 134, 162, .6);
+}
+.fp-new .fp-pane, .fp-eve .fp-pane { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-bulb::after { animation: none !important; transition: none; }
+  .fp-pane { transition: none; }
+}

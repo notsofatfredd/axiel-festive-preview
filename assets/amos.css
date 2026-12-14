@@ -1,0 +1,136 @@
+.piece-amos {
+  max-width: 620px;
+  font: 400 15px/1.5 var(--sans);
+  color: var(--ink);
+}
+
+.piece-amos .amos-readout {
+  margin: 0;
+}
+
+.piece-amos .amos-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 8.8rem;
+  column-gap: 1.2rem;
+  align-items: baseline;
+  padding: .8rem 0;
+  border-bottom: 1px solid var(--stone);
+}
+
+.piece-amos .amos-readout dt {
+  margin: 0;
+  font: 400 15px/1.4 var(--sans);
+  color: var(--charcoal);
+}
+
+.piece-amos .amos-readout dd {
+  margin: 0;
+}
+
+.piece-amos .amos-value {
+  font: 400 15px/1.4 var(--mono);
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.piece-amos .amos-status {
+  white-space: nowrap;
+  text-align: left;
+}
+
+.piece-amos .amos-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem 1.6rem;
+  margin-top: 1.6rem;
+}
+
+.piece-amos .amos-summary {
+  margin: 0;
+  font: 400 14px/1.4 var(--sans);
+}
+
+.piece-amos .amos-num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Solid button: 48px tall, darkens on hover and presses in. */
+.piece-amos .amos-btn {
+  height: 48px;
+  margin: 0;
+  padding: 0 1.6rem;
+  border: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 15px/1 var(--sans);
+  cursor: pointer;
+  transition: background-color var(--quick) var(--ease), transform var(--quick) var(--ease);
+}
+
+.piece-amos .amos-btn:active {
+  transform: scale(.97);
+}
+
+@media (hover: hover) {
+  .piece-amos .amos-btn:hover {
+    background: var(--charcoal);
+  }
+}
+
+.piece-amos .amos-btn:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+
+.piece-amos .amos-live {
+  min-height: 1.4em;
+  margin: .8rem 0 0;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--charcoal);
+}
+
+@media (max-width: 700px) {
+  /* Phone row: label, the number .4rem under it, the status .2rem under the number. Same padding on every row. */
+  .piece-amos .amos-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    min-height: 0;
+    row-gap: .4rem;
+    padding: 1.2rem 0;
+  }
+
+  .piece-amos .amos-value {
+    text-align: left;
+    white-space: normal;
+    font-size: 16px;
+  }
+
+  .piece-amos .amos-readout dt {
+    font-size: 14px;
+  }
+
+  .piece-amos .amos-readout .amos-status {
+    margin-top: -.2rem;
+  }
+
+  /* A row without a status line has no empty band under its number. */
+  .piece-amos .amos-readout .amos-status:empty {
+    display: none;
+  }
+
+  .piece-amos .amos-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece-amos .amos-btn {
+    transition: none;
+  }
+}

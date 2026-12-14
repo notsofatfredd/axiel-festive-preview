@@ -1,0 +1,224 @@
+/* The rack, dressed for the season: see rack-festive.js. Nothing here shows outside 1 Dec - 6 Jan. */
+
+/* Room above the rack for the strand and the frost. */
+.binder.is-live.is-festive .leaves {
+  height: calc(var(--bh) + 96px);
+}
+.binder.is-live.is-festive .leaf {
+  top: 46px;
+}
+.binder.is-live.is-festive .rack-shadow {
+  top: calc(var(--bh) + 44px);
+}
+
+/* The strand: a hairline wire with its sag, and the bulbs hanging from it. */
+.binder .rack-strand {
+  display: none;
+}
+.binder.is-live.is-festive .rack-strand {
+  display: block;
+  position: absolute;
+  z-index: 8;
+  left: 0;
+  right: 0;
+  top: -26px;
+  height: 80px;
+  pointer-events: none;
+  transform: translateZ(2px);
+  --lit: .82;
+  --surge: 0;
+}
+.binder.is-live.is-festive .rack-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* The cable: a dark core, a soft shadow it throws on the board a little below, and a thin highlight on top. */
+.binder.is-live.is-festive .rack-wire path { fill: none; }
+.binder.is-live.is-festive .rack-wire .w-shade { stroke: rgba(20, 16, 10, .18); stroke-width: 3; transform: translateY(5px); filter: blur(1.5px); }
+.binder.is-live.is-festive .rack-wire .w-cable { stroke: #1f1b16; stroke-width: 1.8; }
+.binder.is-live.is-festive .rack-wire .w-shine { stroke: rgba(255, 244, 224, .35); stroke-width: .6; transform: translateY(-.5px); }
+
+/* A bulb: a ribbed brass cap on the cable, a glass pear under it with a filament glow, a highlight on the glass,
+   and the pool of light and shadow it puts on the board. All of it hangs from the cap. */
+.binder.is-live.is-festive .rack-bulb {
+  position: absolute;
+  width: 12px;
+  height: 22px;
+  margin-left: -6px;
+  transform-origin: 50% 0;
+  transform: rotate(var(--tilt, 0deg));
+  animation: rack-sway 5.5s ease-in-out var(--twd) infinite;
+}
+@keyframes rack-sway {
+  0%, 100% { transform: rotate(calc(var(--tilt, 0deg) - 2.5deg)); }
+  50% { transform: rotate(calc(var(--tilt, 0deg) + 2.5deg)); }
+}
+.binder.is-live.is-festive .rack-bulb::before {
+  content: "";
+  position: absolute;
+  left: 3.5px;
+  top: 0;
+  width: 5px;
+  height: 6px;
+  border-radius: 1.5px 1.5px .5px .5px;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, .35) 0 .7px, transparent .7px 1.6px),
+    linear-gradient(90deg, #5a4526, #c9a560 40%, #f1dca0 55%, #7a5e30);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .35);
+  z-index: 2;
+}
+.binder.is-live.is-festive .rack-bulb::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 12px;
+  height: 15px;
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  background:
+    radial-gradient(ellipse 30% 22% at 34% 30%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle at 50% 58%, #fffaf0 0 10%, var(--glass) 38%, color-mix(in srgb, var(--glass) 70%, #8a4a10) 78%, color-mix(in srgb, var(--glass) 40%, #5a2a08) 100%);
+  box-shadow:
+    inset -2px -3px 4px rgba(120, 60, 10, .35),
+    inset 1px 1px 2px rgba(255, 255, 255, .5),
+    0 0 7px 1px color-mix(in srgb, var(--glass) 85%, transparent),
+    0 0 20px 6px color-mix(in srgb, var(--glass) 35%, transparent),
+    0 9px 7px -2px rgba(30, 20, 5, .22);
+  opacity: calc(var(--lit) + var(--surge) * .45);
+  animation: rack-twinkle var(--tw) ease-in-out var(--twd) infinite;
+}
+.binder.is-live.is-festive .rack-bulb b {
+  position: absolute;
+  left: -10px;
+  top: 16px;
+  width: 32px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glass) 45%, transparent), transparent);
+  opacity: calc(var(--lit) * .7);
+  pointer-events: none;
+}
+
+/* The motif at the middle of each cable, as Adderley Street hangs them: a dark frame, lit by points of light along it. */
+.binder.is-live.is-festive .rack-motif {
+  position: absolute;
+  left: 50%;
+  width: 64px;
+  height: 60px;
+  margin-left: -32px;
+  transform-origin: 50% 0;
+  animation: rack-sway 7s ease-in-out -1.3s infinite;
+}
+.binder.is-live.is-festive .rack-motif::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: #1f1b16;
+}
+.binder.is-live.is-festive .rack-motif svg {
+  position: absolute;
+  inset: 4px 0 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 5px rgba(30, 20, 5, .22));
+}
+.binder.is-live.is-festive .rack-motif .m-frame {
+  fill: none;
+  stroke: #2a241c;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.binder.is-live.is-festive .rack-motif .m-lights {
+  fill: none;
+  stroke: #ffe2a8;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0 4.2;
+  opacity: calc(var(--lit) + var(--surge) * .4);
+  filter: drop-shadow(0 0 1.5px #ffd27a) drop-shadow(0 0 5px rgba(255, 190, 90, .7));
+  animation: rack-twinkle 3.4s ease-in-out infinite;
+}
+.binder.is-live.is-festive.festive-eve.festive-night .rack-motif .m-lights,
+.binder.is-live.is-festive.is-spinning .rack-motif .m-lights {
+  animation: rack-march 1.6s linear infinite;
+}
+@keyframes rack-march { to { stroke-dashoffset: -8.4; } }
+.binder.is-live.is-festive.festive-new .rack-motif .m-lights { stroke: #f6c86a; }
+.binder.is-live.is-festive.festive-melt .rack-motif .m-lights { stroke: #d8cdb8; filter: none; opacity: .8; animation: none; }
+
+@keyframes rack-twinkle {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(.72); }
+}
+
+/* After sunset the strand is the brightest thing on the page. */
+.binder.is-live.is-festive.festive-night .rack-strand {
+  --lit: .95;
+}
+
+/* 26-30 Dec: a bulb being tested stutters out and back. */
+.binder.is-live.is-festive .rack-bulb.is-testing::after {
+  animation: rack-test .9s steps(1, end) 1;
+}
+@keyframes rack-test {
+  0% { opacity: .1; }
+  18% { opacity: 1; }
+  30% { opacity: .1; }
+  52% { opacity: .9; }
+  64% { opacity: .15; }
+  100% { opacity: 1; }
+}
+
+/* 31 Dec after dark: a slow chase runs round the strand. */
+.binder.is-live.is-festive.festive-eve.festive-night .rack-bulb::after {
+  animation: rack-chase 4.2s ease-in-out calc(var(--n) * -0.1s) infinite;
+}
+@keyframes rack-chase {
+  0%, 100% { filter: brightness(.75); }
+  8% { filter: brightness(1.5); }
+  20% { filter: brightness(.8); }
+}
+
+/* The New Year: every bulb gold. While the rack makes its turn, a fast chase runs with it. */
+.binder.is-live.is-festive.festive-new .rack-bulb {
+  --glass: #f6c86a !important;
+}
+.binder.is-live.is-festive.festive-new .rack-strand {
+  --lit: .9;
+}
+.binder.is-live.is-festive.is-spinning .rack-bulb::after {
+  animation: rack-chase .7s linear calc(var(--n) * -0.035s) infinite;
+}
+
+/* 3-6 Jan: the party is over, the strand is still up but switched off. */
+.binder.is-live.is-festive.festive-melt .rack-bulb::after {
+  background: radial-gradient(circle at 38% 34%, rgba(255, 255, 255, .8) 0 12%, color-mix(in srgb, var(--glass) 40%, #d8d2c6) 50%);
+  box-shadow: none;
+  opacity: .85;
+  animation: none;
+}
+
+/* Opened to a full window, the board leaves its dressing behind. */
+.binder.is-live.is-open .rack-strand {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .binder.is-live.is-festive .rack-bulb, .binder.is-live.is-festive .rack-motif,
+  .binder.is-live.is-festive .rack-motif .m-lights,
+  .binder.is-live.is-festive .rack-bulb::after {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .binder.is-live.is-festive .rack-bulb { width: 10px; margin-left: -5px; }
+  .binder.is-live.is-festive .rack-motif { width: 38px; height: 36px; margin-left: -19px; }
+}

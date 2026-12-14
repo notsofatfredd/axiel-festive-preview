@@ -1,0 +1,275 @@
+/* Contact: the form and the sent and failed pages. Every selector starts with .contact. Tokens come from kit.css and site.css. */
+
+/* Right-hand column: one quiet column at 1200px and above. Below 1200px it is not shown and the page is as before. */
+.page-body {
+  display: contents;
+}
+
+.column {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .page-body {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    column-gap: 6vw;
+    align-items: start;
+  }
+
+  .page-body > :not(.column) {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .column {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(100% - 17rem);
+    width: 17rem;
+    margin-top: 1.6rem;
+    font: 400 13px/1.4 var(--mono);
+    color: var(--charcoal);
+  }
+
+  .column .reading {
+    margin: 0 0 .8rem;
+  }
+
+  .column .n-chars {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .column[hidden] {
+    display: none;
+  }
+}
+
+/* The form starts on the common rhythm: 3.2rem under the line above it. */
+.contact .job {
+  margin-top: 3.2rem;
+  max-width: 34rem;
+}
+
+.contact .field {
+  margin-bottom: 2rem;
+}
+
+.contact .field label {
+  display: block;
+  font: 500 13px/1.4 var(--sans);
+  margin-bottom: .4rem;
+}
+
+/* One-line fields: a 1px rule, no box, 48px tall. */
+.contact .field input,
+.contact .field textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: .7rem 0;
+  font: 400 19px/1.4 var(--sans);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  appearance: none;
+}
+
+/* The message box: the only multi-line field. Starts at three rows so the form fits a laptop screen; grows downwards only. */
+.contact .field textarea {
+  height: auto;
+  min-height: 6.4rem;
+  resize: vertical;
+}
+
+/* Selected: the rule becomes 2px and the padding gives up 1px, so nothing jumps. No outline box. */
+.contact .field input:focus,
+.contact .field textarea:focus {
+  outline: none;
+  border-bottom-width: 2px;
+  padding-bottom: calc(.7rem - 1px);
+}
+
+/* The service choice: a row of square-cornered choices, the label style of the other fields.
+   The real radio inputs stay in place, invisible, so keyboard and screen readers work as native. */
+.contact fieldset.choice {
+  min-width: 0;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact .choice legend {
+  display: block;
+  padding: 0;
+  font: 500 13px/1.4 var(--sans);
+  margin-bottom: .4rem;
+}
+
+.contact .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+}
+
+.contact .pick {
+  position: relative;
+  display: block;
+}
+
+.contact .pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.contact .pick span {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  font: 500 15px/1 var(--sans);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  transition: background-color var(--quick) var(--ease), color var(--quick) var(--ease), transform var(--quick) var(--ease);
+}
+
+.contact .pick input:checked + span {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.contact .pick input:active + span {
+  transform: scale(.97);
+}
+
+.contact .pick input:focus-visible + span {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .contact .pick input:not(:checked):hover + span {
+    background-color: var(--stone);
+  }
+
+  .contact .pick input:checked:hover + span {
+    background-color: var(--charcoal);
+  }
+}
+
+.contact .trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* The footer is the small line under the button: 3.2rem below it, on the common rhythm. */
+body.contact .foot {
+  margin-top: 3.2rem;
+}
+
+/* Solid button: 48px tall. The field's 2rem bottom margin plus this .4rem makes the 2.4rem gap. */
+.contact .send {
+  display: inline-block;
+  height: 48px;
+  margin-top: .4rem;
+  padding: 0 1.6rem;
+  border: 0;
+  cursor: pointer;
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 15px/1 var(--sans);
+  transition: background-color var(--quick) var(--ease), transform var(--quick) var(--ease);
+}
+
+.contact .send:active {
+  transform: scale(.97);
+}
+
+@media (hover: hover) {
+  .contact .send:hover {
+    background: var(--charcoal);
+  }
+}
+
+/* Text links: 1px underline, 4px offset, 2px on hover. No colour change. */
+.contact .way,
+.contact .note {
+  font-size: 15px;
+}
+
+/* The small privacy line under the button: 3.2rem below it, on the common rhythm. */
+.contact .note {
+  margin: 3.2rem 0 0;
+}
+
+.contact .lede a,
+.contact .way a,
+.contact .note a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness var(--quick) var(--ease);
+}
+
+@media (hover: hover) {
+  .contact .lede a:hover,
+  .contact .way a:hover,
+  .contact .note a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Sent and failed pages: the way back, on the same rhythm as the form. */
+.contact .way {
+  margin: 3.2rem 0 0;
+}
+
+/* Failed page: one thin rust rule under the title (1.6rem, from the lede) and the message 3.2rem under the rule. Rust is for errors only. */
+.contact .mark::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-bottom: 3.2rem;
+  background: var(--rust);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact .send,
+  .contact .pick span,
+  .contact .note a,
+  .contact .lede a,
+  .contact .way a {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .contact .job {
+    margin-top: 3.2rem;
+  }
+
+  /* Tap areas: 44px or taller, padding gives the room without moving the line. */
+  .contact .lede a,
+  .contact .way a,
+  .contact .note a {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+}

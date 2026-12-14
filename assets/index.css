@@ -1,0 +1,213 @@
+.piece-index {
+  max-width: 620px;
+  color: var(--ink);
+  font: 400 15px/1.5 var(--sans);
+}
+
+.piece-index [hidden] {
+  display: none !important;
+}
+
+.piece-index .piece-title {
+  margin: 0;
+  font: 600 20px/1.3 var(--sans);
+}
+
+.piece-index .piece-count {
+  margin: .4rem 0 1.2rem;
+}
+
+.piece-index .piece-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+/* Filter buttons: 48px tall. The pressed one is solid ink; the rest are outlined. */
+.piece-index .piece-filter {
+  min-height: 48px;
+  min-width: 48px;
+  margin: 0;
+  padding: 0 1.6rem;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 15px/1 var(--sans);
+  cursor: pointer;
+  transition: background-color var(--quick) var(--ease), color var(--quick) var(--ease), transform var(--quick) var(--ease);
+}
+
+.piece-index .piece-filter:active {
+  transform: scale(.97);
+}
+
+@media (hover: hover) {
+  .piece-index .piece-filter:not([aria-pressed="true"]):hover {
+    background: var(--stone);
+  }
+
+  .piece-index .piece-filter[aria-pressed="true"]:hover {
+    background: var(--charcoal);
+  }
+}
+
+.piece-index .piece-filter[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.piece-index .piece-list {
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--stone);
+}
+
+.piece-index .piece-row {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) auto;
+  column-gap: 1.2rem;
+  align-items: center;
+  min-height: 76px;
+  padding: .8rem 0;
+  border-top: 1px solid var(--stone);
+}
+
+.piece-index .piece-row:focus-visible,
+.piece-index .piece-empty:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+
+.piece-index .piece-level {
+  font: 500 14px/1.4 var(--sans);
+}
+
+/* The square's space is kept on every row, so the state words share one left edge. A rust square marks a page with an error to fix first. */
+.piece-index .piece-level::before {
+  content: "";
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  margin-right: .5rem;
+  vertical-align: .08em;
+  background: transparent;
+}
+
+.piece-index .piece-row[data-attention] .piece-level::before {
+  background: var(--rust);
+}
+
+.piece-index .piece-row[data-level="fine"] .piece-level {
+  color: var(--charcoal);
+}
+
+.piece-index .piece-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Text link: 1px underline, 4px offset, 2px on hover, no colour change. */
+.piece-index .piece-mark,
+.piece-index .piece-reset {
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 15px/1 var(--sans);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: text-decoration-thickness var(--quick) var(--ease);
+}
+
+@media (hover: hover) {
+  .piece-index .piece-mark:hover,
+  .piece-index .piece-reset:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.piece-index .piece-mark:focus-visible,
+.piece-index .piece-reset:focus-visible,
+.piece-index .piece-filter:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+
+.piece-index .piece-empty {
+  margin: 0;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--stone);
+  font-size: 15px;
+}
+
+.piece-index .piece-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1.6rem;
+}
+
+/* Start again sits first, on the left edge, as on The Desk. */
+.piece-index .piece-foot .piece-reset {
+  order: -1;
+}
+
+.piece-index .piece-live {
+  margin: 0;
+  min-height: 1.4em;
+  font: 400 13px/1.4 var(--mono);
+  color: var(--charcoal);
+}
+
+@media (max-width: 700px) {
+  .piece-index .piece-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 0;
+    row-gap: .4rem;
+    padding: 1.2rem 0;
+  }
+
+  /* One indent for every row: the rust square sits in the gutter at the left edge, and the state word and sentence start at 1rem. */
+  .piece-index .piece-level {
+    grid-column: 1;
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  .piece-index .piece-level::before {
+    position: absolute;
+    left: 0;
+    top: .4em;
+    margin: 0;
+  }
+
+  .piece-index .piece-text {
+    grid-column: 1;
+    margin-left: 1rem;
+    font-size: 15px;
+  }
+
+  /* The link stays centred on the whole row, so it does not hang off the text. */
+  .piece-index .piece-mark {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece-index .piece-filter,
+  .piece-index .piece-mark,
+  .piece-index .piece-reset {
+    transition: none;
+  }
+}

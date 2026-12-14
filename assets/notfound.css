@@ -1,0 +1,85 @@
+/* Not found page: the same family as the Sent page. Every selector starts with .notfound. Tokens come from kit.css and site.css. */
+
+/* Right-hand column: one quiet column at 1200px and above. Below 1200px it is not shown and the page is as before. */
+.page-body {
+  display: contents;
+}
+
+.column {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .page-body {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    column-gap: 6vw;
+    align-items: start;
+  }
+
+  .page-body > :not(.column) {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .column {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(100% - 17rem);
+    width: 17rem;
+    margin-top: 1.6rem;
+    font: 400 13px/1.4 var(--mono);
+    color: var(--charcoal);
+  }
+
+  .column .pair {
+    margin: 0;
+  }
+
+  .column .pair dt {
+    margin: 0 0 .4rem;
+  }
+
+  .column .pair dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Text links: 1px underline, 4px offset, 2px on hover. No colour change. */
+.notfound .lede a,
+.notfound .way a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness var(--quick) var(--ease);
+}
+
+@media (hover: hover) {
+  .notfound .way a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.notfound .way {
+  margin: 3.2rem 0 0;
+  font-size: 15px;
+}
+
+@media (max-width: 700px) {
+  /* Tap areas: 44px or taller, padding gives the room without moving the line. */
+  .notfound .way a {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notfound .way a {
+    transition: none;
+  }
+}

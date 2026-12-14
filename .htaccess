@@ -1,0 +1,75 @@
+# No folder listings: a folder with no index file returns forbidden, never its file list
+Options -Indexes
+
+# Unknown addresses show the not-found page
+ErrorDocument 404 /404.html
+
+# Speculation rules pointer and security headers for HTML responses
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+  # Tell the browser which pages it may prepare ahead of a click
+  Header set Speculation-Rules "/assets/speculation.json"
+  # Stop browsers guessing content types
+  Header set X-Content-Type-Options "nosniff"
+  # Send only the origin to other sites
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # Turn off camera, microphone and location for this site
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Always use the secure address for this site (no subdomain or preload commitment)
+  Header set Strict-Transport-Security "max-age=15552000"
+  # Only this site may frame its own pages
+  Header set X-Frame-Options "SAMEORIGIN"
+  # HTML is always checked fresh
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+# Pages the server builds (client area sign-in, the client's own pages, the contact form) get the same safety headers.
+# 'always' so redirects and error replies carry them too; the page's own Referrer-Policy and frame rule stay if it set one.
+<FilesMatch "\.php$">
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Strict-Transport-Security "max-age=15552000"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header setifempty Referrer-Policy "strict-origin-when-cross-origin"
+  Header setifempty X-Frame-Options "SAMEORIGIN"
+</FilesMatch>
+</IfModule>
+
+# Serve the speculation rules file with its own type
+<IfModule mod_mime.c>
+<Files "speculation.json">
+  ForceType application/speculationrules+json
+</Files>
+# Font and script types
+  AddType font/woff2 .woff2
+  AddType text/javascript .js
+</IfModule>
+
+# Long cache for versioned assets under /assets/
+<IfModule mod_headers.c>
+<FilesMatch "^(?!(home|corner)-scene\.min\.js$).*\.(css|js|woff2|png|ico|webp)$">
+  # Files are requested with a version value that changes when the file changes
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+# The two scene entry files are imported without a version, so they are checked again on each visit (their hashed chunk stays immutable)
+<FilesMatch "^(home|corner)-scene\.min\.js$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
+
+# Compress text responses
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Block direct web access to private, secret and tool paths
+<IfModule mod_alias.c>
+  RedirectMatch 404 "_private"
+  RedirectMatch 404 "_secrets"
+  RedirectMatch 404 "tools"
+</IfModule>
+
+# Client area: axiel.co.za/<code>/ shows that client's app once they've entered their code.
+# Real files and folders always win, so existing pages are untouched.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9-]+)/?(.*)$ hub/view.php?c=$1&p=$2 [L,QSA]

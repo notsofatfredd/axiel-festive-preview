@@ -1,0 +1,63 @@
+/* Home: one screen, no page movement. The scene window sits flush in the lower right. */
+html,body{height:100%;overflow:hidden}
+body.home{position:relative}
+.home .corner{display:none}
+/* The 3D canvas shows only when home-first.js has started it. Otherwise the still picture shows. */
+canvas#scene,.still{position:fixed;right:0;bottom:0;z-index:0;width:34vw;height:40vh;margin:0;view-transition-name:corner}
+canvas#scene{display:none}
+html.gl canvas#scene{display:block}
+.still{display:block}
+.still img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+.home .top{position:absolute;top:0;left:0;right:0;z-index:2}
+.home main.intro{position:absolute;left:var(--gutter);top:27vh;width:58vw;z-index:2;padding:0}
+.slogan{margin:0;font-family:var(--serif);font-weight:400;font-size:7vw;line-height:.95;font-variation-settings:"opsz" 144,"wght" 380,"SOFT" 0}
+.descriptor{margin:1.6rem 0 0;font:400 15px/1.4 var(--sans)}
+.home .offer{margin:1.6rem 0 0;font:400 15px/1.4 var(--sans)}
+/* One way forward: a solid button and a text link, on the common rhythm. */
+.home .actions{margin:3.2rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem 2.4rem}
+.home .start{display:inline-flex;align-items:center;height:48px;padding:0 1.6rem;background:var(--ink);color:var(--cream);font:600 15px/1 var(--sans);text-decoration:none;transition:background-color var(--quick) var(--ease),transform var(--quick) var(--ease)}
+.home .start:active{transform:scale(.97)}
+@media (hover:hover){.home .start:hover{background:var(--charcoal)}}
+.home .try{display:inline-flex;align-items:center;min-height:44px;font:500 15px/1 var(--sans);color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-thickness var(--quick) var(--ease)}
+@media (hover:hover){.home .try:hover{text-decoration-thickness:2px}}
+.home .foot{position:absolute;left:var(--gutter);right:34vw;bottom:3.4vh;margin:0;padding:0;z-index:2;gap:1.6rem}
+/* The corner is a door: a real link laid over the scene box, with nothing of its own to see. */
+.home .door{position:fixed;right:0;bottom:0;z-index:1;display:block;width:34vw;height:40vh;cursor:pointer}
+/* Readout: one line just above the scene box, so it never crosses the sheet. Shown only when the 3D scene runs, on tablet and desktop widths. */
+.home .readout{display:none;position:fixed;left:calc(66vw + 1.6rem);bottom:calc(40vh + 0.8rem);width:calc(34vw - 3.2rem);z-index:1;align-items:center;justify-content:space-between;flex-wrap:nowrap;pointer-events:none}
+@media (min-width:701px){
+  html.gl:not(.no-gl) .home .readout{display:flex}
+}
+.readings{margin:0;font:400 13px/1.4 var(--mono);color:var(--charcoal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.readings span{display:inline-block;margin-right:1.6rem;white-space:nowrap}
+.readings .r-fold{min-width:9ch}
+.readings .r-light{min-width:10ch}
+.readings .r-points{min-width:12ch}
+/* The season's line (December to early January): its own line just above the three readings. Empty the rest of the year. */
+.readings .r-season{position:absolute;left:0;bottom:calc(100% + 0.3rem);margin:0}
+.readings .r-season:empty{display:none}
+/* Tablet widths: the scene box is too narrow for three readings; fold and light stay on one line. */
+@media (min-width:701px) and (max-width:1100px){
+  .home .readout{left:calc(66vw + 1rem);width:calc(34vw - 2rem)}
+  .readings .r-points{display:none}
+  .readings span{margin-right:1rem}
+  .readings .r-fold,.readings .r-light{min-width:0}
+}
+@media (max-width:700px){
+  canvas#scene,.still{width:60vw;height:24vh}
+  .home .door{width:60vw;height:24vh}
+  .home main.intro{top:25vh;width:88vw}
+  .slogan{font-size:13vw}
+  .home .foot{display:none}
+  /* Phones: the button and link share one row; the gap above the row is tightened to fit above the scene. */
+  .home .actions{flex-wrap:nowrap;gap:1.6rem;margin-top:2.4rem}
+  .home .offer{line-height:1.3}
+}
+/* Short phones (320x568 and similar): the menu takes two rows, so the text starts lower and the scene is a little shorter to make room. */
+@media (max-width:700px) and (max-height:620px){
+  .slogan{font-size:11vw}
+  .home .offer{font-size:14px}
+  .home main.intro{top:30vh}
+  .home .offer{margin-top:1rem}
+  .home .actions{margin-top:1.6rem}
+}

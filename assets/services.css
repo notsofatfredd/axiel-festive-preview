@@ -1,0 +1,203 @@
+/* Right-hand column: one quiet column at 1200px and above. Below 1200px it is not shown and the page is as before. */
+.page-body {
+  display: contents;
+}
+
+.column {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .page-body {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    column-gap: 6vw;
+    align-items: start;
+  }
+
+  .page-body > :not(.column) {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .column {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(100% - 17rem);
+    width: 17rem;
+    margin-top: 4.8rem;
+    font: 400 13px/1.4 var(--mono);
+    color: var(--charcoal);
+  }
+
+  .column .reading {
+    margin: 0 0 1.6rem;
+  }
+
+  .column .contents {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 400 15px/1.5 var(--sans);
+    color: var(--ink);
+  }
+
+  .column .contents li {
+    padding: .4rem 0;
+  }
+
+  .column .contents a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-thickness var(--quick) var(--ease);
+  }
+}
+
+@media (min-width: 1200px) and (hover: hover) {
+  .column .contents a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
+  .column .contents a {
+    transition: none;
+  }
+}
+
+/* Services: the list and its lines on one rhythm. Title to content 3.2rem, as on Contact. */
+
+.services {
+  margin-top: 1.6rem;
+}
+
+.services .service:first-child {
+  padding-top: 3.2rem;
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  column-gap: 4vw;
+  padding: 2.8rem 0;
+  border-top: 1px solid var(--stone);
+  max-width: 1100px;
+}
+
+.service:last-child {
+  border-bottom: 1px solid var(--stone);
+}
+
+.service-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  line-height: 1.05;
+  font-variation-settings: "opsz" 72, "wght" 400, "SOFT" 0;
+}
+
+.service-line {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+  max-width: 30em;
+}
+
+.get-label {
+  margin: 1.6rem 0 .4rem;
+  font: 500 13px/1.4 var(--sans);
+}
+
+.get {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.get li {
+  padding: .4rem 0;
+}
+
+/* Text link under each service: same style as the Systems page. 44px tall to tap. */
+.services .pitch-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .8rem;
+  font: 500 15px/1 var(--sans);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness var(--quick) var(--ease);
+}
+
+@media (hover: hover) {
+  .services .pitch-link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services .pitch-link {
+    transition: none;
+  }
+}
+
+/* Names the service for screen readers; invisible on the page. */
+.services .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.next {
+  margin: 4rem 0 0;
+}
+
+/* Solid button: 48px tall, the same as every other solid button on the site. */
+.start {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 1.6rem;
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 15px/1 var(--sans);
+  text-decoration: none;
+  transition: background-color var(--quick) var(--ease), transform var(--quick) var(--ease);
+}
+
+.start:active {
+  transform: scale(.97);
+}
+
+@media (hover: hover) {
+  .start:hover {
+    background: var(--charcoal);
+  }
+}
+
+@media (max-width: 700px) {
+  .service {
+    grid-template-columns: 1fr;
+    row-gap: 1rem;
+    padding: 2.4rem 0;
+  }
+
+  .service-line {
+    font-size: 17px;
+  }
+}

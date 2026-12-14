@@ -1,0 +1,153 @@
+/* Privacy: a plain reading page, a sibling of Services. Title, lede and the first block keep the common rhythm. Every selector starts with .privacy. */
+
+/* Right-hand column: one quiet column at 1200px and above. Below 1200px it is not shown and the page is as before. */
+.page-body {
+  display: contents;
+}
+
+.column {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .page-body {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    column-gap: 6vw;
+    align-items: start;
+  }
+
+  .page-body > :not(.column) {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .column {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(100% - 17rem);
+    width: 17rem;
+    margin-top: 1.6rem;
+    font: 400 13px/1.4 var(--mono);
+    color: var(--charcoal);
+  }
+
+  .column .readings {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .column .readings li {
+    margin: 0 0 .8rem;
+  }
+}
+
+/* The intro paragraph: 3.2rem under the lede, and the sections start 3.2rem under it. */
+.privacy .intro {
+  margin: 3.2rem 0 0;
+  max-width: 34em;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.privacy .intro a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness var(--quick) var(--ease);
+}
+
+@media (hover: hover) {
+  .privacy .intro a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy .intro a {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .privacy .intro {
+    font-size: 16px;
+  }
+
+  /* Tap area: 44px or taller, padding gives the room without moving the line. */
+  .privacy .intro a {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+}
+
+/* The sections start 3.2rem under the lede, as the form does on Contact. */
+.privacy .points {
+  margin-top: 3.2rem;
+  max-width: 36rem;
+}
+
+/* Each section: a small heading and one paragraph, separated by a hairline like Services. Lines stay under about 70 characters. */
+.privacy .point {
+  padding: 2.4rem 0;
+  border-top: 1px solid var(--stone);
+}
+
+.privacy .point:last-child {
+  border-bottom: 1px solid var(--stone);
+}
+
+.privacy .point-name {
+  margin: 0 0 .4rem;
+  font: 600 15px/1.4 var(--sans);
+}
+
+.privacy .point p {
+  margin: 0;
+  max-width: 34em;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Text link: 1px underline, 4px offset, 2px on hover. No colour change. */
+.privacy .point a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness var(--quick) var(--ease);
+}
+
+@media (hover: hover) {
+  .privacy .point a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy .point a {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .privacy .point {
+    padding: 2.4rem 0;
+  }
+
+  .privacy .point p {
+    font-size: 16px;
+  }
+
+  /* Tap area: 44px or taller, padding gives the room without moving the line. */
+  .privacy .point a {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+}

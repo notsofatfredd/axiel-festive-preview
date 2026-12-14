@@ -1,0 +1,44 @@
+/* Shared page frame for every page. Loaded after kit.css. */
+:root{--gutter:6vw;--quick:160ms;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+html,body{height:auto;min-height:100%;overflow:visible}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;position:relative}
+/* Short pages: the footer sits at the foot of the window and the main area takes the spare height. Long pages are unchanged. The home page is excluded. */
+body:not(.home){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:not(.home)>main{flex:1 0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;padding:3.4vh var(--gutter) 0}
+.top .home-link{display:block;transition:opacity var(--quick) var(--ease)}
+@media (hover:hover){.top .home-link:hover{opacity:.72}}
+.wordmark{display:block;width:150px;height:auto}
+.top nav{display:flex;gap:2.4rem}
+.top nav a{font:500 14px/1 var(--sans);color:var(--ink);text-decoration:none;text-underline-offset:4px;padding:.4rem 0;transition:text-decoration-thickness var(--quick) var(--ease)}
+.top nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px}
+@media (hover:hover){.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+main{display:block;padding:14vh var(--gutter) 0}
+.page-title{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7vw,6.5rem);line-height:.95;font-variation-settings:"opsz" 144,"wght" 380,"SOFT" 0}
+.lede{margin:1.6rem 0 0;max-width:34em;font-size:19px;line-height:1.5}
+.foot{margin-top:16vh;padding:0 calc(var(--gutter) + 12vw) 4vh var(--gutter);display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:baseline;font:400 13px/1.4 var(--sans)}
+.foot a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-thickness var(--quick) var(--ease)}
+@media (hover:hover){.foot a:hover{text-decoration-thickness:2px}}
+.foot .weight{font:400 11px/1.4 var(--mono);opacity:.72}
+.foot .weight:empty{display:none}
+/* The turned corner, still, on every page except home. */
+.corner{position:fixed;right:0;bottom:0;z-index:1;width:clamp(118px,12vw,173px);aspect-ratio:1/1;background:image-set(url("/axiel-festive-preview/assets/brand/corner.webp") type("image/webp"),url("/axiel-festive-preview/assets/brand/corner.png") type("image/png")) right bottom/100% 100% no-repeat;pointer-events:none;view-transition-name:corner}
+.corner canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+html.corner-gl .corner canvas{display:block}
+@media (max-width:1359px){
+  .corner{position:absolute;width:clamp(104px,12vw,163px)}
+  .foot{padding-right:calc(var(--gutter) + clamp(104px,12vw,163px) + 16px)}
+}
+@media (max-width:700px){
+  .top{display:block;padding:3vh var(--gutter) 0}
+  .wordmark{width:120px}
+  .top nav{display:grid;grid-template-columns:auto auto;justify-content:start;gap:1.08rem 1.8rem;margin-top:1.6rem}
+  main{padding-top:9vh}
+  .corner{position:absolute;width:104px}
+  .foot{padding-right:110px}
+  .top .home-link{padding:8.5px 0;margin:-8.5px 0}
+  .top nav a{padding:15px 0;margin:-8.6px 0}
+  .foot a{padding:13.1px 0;margin:-13.1px 0}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none !important}}

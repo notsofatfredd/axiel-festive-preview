@@ -1,0 +1,8 @@
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-group(corner) { animation-duration: 520ms; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+::view-transition-old(corner), ::view-transition-new(corner) { height: 100%; width: 100%; object-fit: cover; object-position: 100% 100%; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

@@ -1,0 +1,136 @@
+/* Client area login. Every selector starts with .hub-login. Tokens come from kit.css and site.css. */
+
+/* The group sits in the upper third on a tall screen, anchored at one line so it does not move between states. */
+.hub-login main {
+  padding-top: 24vh;
+}
+
+/* The wrong-code or locked message sits between the lede and the field. */
+.hub-login .note {
+  margin: 3.2rem 0 0;
+}
+
+.hub-login .msg {
+  margin: 0 0 2rem;
+  max-width: 30rem;
+  font: 400 15px/1.5 var(--sans);
+  color: var(--ink);
+}
+
+.hub-login .msg::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-bottom: .7rem;
+  background: var(--rust);
+}
+
+.hub-login .gate {
+  max-width: 22rem;
+}
+
+.hub-login .field label {
+  display: block;
+  font: 500 13px/1.4 var(--sans);
+  margin-bottom: .4rem;
+}
+
+/* The code field: a rule, no box. Monospace with even letter spacing so the hidden dots sit evenly. */
+.hub-login .field input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: .7rem 0;
+  font: 400 22px/1 var(--mono);
+  letter-spacing: .14em;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  appearance: none;
+}
+
+/* Selected: the rule grows to 2px and the padding gives up 1px, so nothing moves. No outline box. */
+.hub-login .field input:focus {
+  outline: none;
+  border-bottom-width: 2px;
+  padding-bottom: calc(.7rem - 1px);
+}
+
+/* Solid button: 48px tall, same as every other solid button. */
+.hub-login .enter {
+  margin-top: 2.4rem;
+  height: 48px;
+  padding: 0 1.6rem;
+  border: 0;
+  cursor: pointer;
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 15px/1 var(--sans);
+  transition: background-color var(--quick) var(--ease), transform var(--quick) var(--ease);
+}
+
+.hub-login .enter:active {
+  transform: scale(.97);
+}
+
+@media (hover: hover) {
+  .hub-login .enter:hover {
+    background: var(--charcoal);
+  }
+}
+
+.hub-login .aside {
+  margin: 3.2rem 0 0;
+  font: 400 15px/1.5 var(--sans);
+}
+
+/* Text link: 1px underline, 4px offset, thickens to 2px on hover. The padding gives a 44px tap area without moving the line. */
+.hub-login .aside a {
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness var(--quick) var(--ease);
+}
+
+@media (hover: hover) {
+  .hub-login .aside a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* A correct code: the page fades as the corner opens, so the hub comes through it. */
+.hub-login .enter[aria-busy="true"] {
+  background: var(--charcoal);
+}
+
+html.unlocking .hub-login main,
+html.unlocking.hub-login main {
+  opacity: 0;
+  transition: opacity 360ms var(--ease) 220ms;
+}
+
+html.unlocking .corner canvas {
+  inset: auto 0 0 auto;
+  width: 160%;
+  height: 160%;
+}
+
+@media (max-width: 700px) {
+  .hub-login main {
+    padding-top: 9vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-login .enter,
+  .hub-login .aside a {
+    transition: none;
+  }
+}

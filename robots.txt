@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /hub/
+Disallow: /contact/send.php
+
+Sitemap: https://axiel.co.za/sitemap.xml

@@ -1,0 +1,1660 @@
+/* The Systems page: one rack, three faces. Nothing moves unless the visitor acts. */
+.systems main {
+  padding-top: 9vh;
+}
+
+.systems .page-title {
+  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+}
+
+.systems .foot {
+  margin-top: 2vh;
+}
+
+.systems .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* One small-type treatment for every tag, count and time. */
+.systems .piece-tag,
+.systems .desk-count,
+.systems .piece-count,
+.systems .slot-time,
+.systems .amos-status {
+  font: 400 13px/1.4 var(--mono);
+  color: var(--charcoal);
+}
+
+.systems .piece-tag {
+  margin: 0 0 .8rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.binder {
+  --turn: 520ms;
+  --curve: cubic-bezier(.3, .7, .2, 1);
+  --leaf-h: clamp(400px, calc(100dvh - 420px), 600px);
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(1.2rem, 3.4vh, 2.4rem);
+}
+
+/* Without scripts: three leaves, one under another, each readable. */
+.binder .leaf {
+  position: relative;
+  padding: 1.6rem 0 2.4rem;
+  border-top: 1px solid var(--stone);
+}
+
+.binder .leaf-hub {
+  padding: 0;
+  background: var(--ink);
+}
+
+.binder .desk-ask {
+  display: none;
+}
+
+.binder .desk-rest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+
+.binder .hub-frame {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 0;
+}
+
+.binder .edge,
+.binder .turns[hidden] {
+  display: none;
+}
+
+/* Names and lines on the leaves. */
+.binder .leaf-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  line-height: 1.02;
+  font-variation-settings: "opsz" 72, "wght" 400, "SOFT" 0;
+}
+
+.binder .leaf-line {
+  margin: 1rem 0 0;
+  max-width: 20em;
+  font: 400 17px/1.5 var(--sans);
+}
+
+/* The app icon: a live miniature of Today on a flat ink tile. Its corner is the one rounded thing on the page, because it is an app icon. */
+.binder .desk-icon {
+  --tile: 280px;
+  position: relative;
+  flex: none;
+  display: block;
+  width: var(--tile);
+  height: var(--tile);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+  transition: transform var(--quick) var(--ease);
+}
+
+.binder .icon-face {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 1px;
+  background: rgba(26, 24, 20, .22);
+  clip-path: inset(0 round 22%);
+}
+
+.binder .icon-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 round 21.5%);
+}
+
+.binder .desk-icon:active {
+  transform: scale(.97);
+  transition-duration: 120ms;
+}
+
+@media (hover: hover) {
+  .binder .desk-icon:hover {
+    transform: translateY(-3px);
+  }
+
+  .binder .desk-icon:active {
+    transform: scale(.97);
+  }
+}
+
+.binder .desk-icon:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 6px;
+}
+
+/* The questions: borderless fields on the paper. */
+.binder .ask {
+  display: grid;
+  gap: 1.4rem;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.binder .ask label,
+.binder .ask legend {
+  display: block;
+  padding: 0;
+  font: 500 14px/1.4 var(--sans);
+  color: var(--charcoal);
+}
+
+.binder .ask-field input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin-top: .2rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  color: var(--ink);
+  font: 400 26px/1.2 var(--serif);
+  font-variation-settings: "opsz" 48, "wght" 400, "SOFT" 0;
+}
+
+.binder .ask-field input:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 4px;
+}
+
+.binder .ask fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.binder .kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .4rem;
+}
+
+.binder .kind {
+  position: relative;
+}
+
+.binder .kind input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.binder .kind span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 15px/1 var(--sans);
+  transition: background-color var(--quick) var(--ease), color var(--quick) var(--ease);
+}
+
+.binder .kind input:checked + span {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.binder .kind input[data-dim="1"]:checked + span {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.binder .kind input:focus-visible + span {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+
+.binder .solid,
+main .start {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  height: 48px;
+  margin: 0;
+  padding: 0 1.6rem;
+  border: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 15px/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--quick) var(--ease), transform var(--quick) var(--ease);
+}
+
+.binder .solid:active,
+main .start:active {
+  transform: scale(.97);
+}
+
+@media (hover: hover) {
+  .binder .solid:hover,
+  main .start:hover {
+    background: var(--charcoal);
+  }
+}
+
+/* Behind the scenes: two working pieces side by side. */
+.binder .behind {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 4rem);
+  margin-top: 1.4rem;
+}
+
+/* Phone, scripts off: findings first, then the AMOS panel, one full-width column. */
+@media (max-width: 759px) {
+  .binder .behind {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.4rem;
+  }
+}
+
+.binder .part-line {
+  margin: 0 0 1rem;
+  font: 400 15px/1.45 var(--sans);
+  max-width: 30em;
+}
+
+.binder .piece-index,
+.binder .piece-amos {
+  max-width: none;
+}
+
+/* The binder bar: Start a job, and the two plain buttons. */
+.binder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .8rem 2.4rem;
+  margin-top: 1.2rem;
+}
+
+.binder-bar .turns { order: 0; }
+.binder-bar .start { order: 1; }
+
+.binder .turns {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.binder .turns[hidden] {
+  display: none;
+}
+
+.binder .turn {
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 .6rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 15px/1 var(--sans);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: text-decoration-thickness var(--quick) var(--ease);
+}
+
+@media (hover: hover) {
+  .binder .turn:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.binder .marks {
+  display: flex;
+  gap: .5rem;
+  padding: 0 .6rem;
+}
+
+.binder .mark {
+  width: .5rem;
+  height: .5rem;
+  border: 1px solid var(--ink);
+}
+
+.binder .mark[data-on] {
+  background: var(--ink);
+}
+
+
+/* ---------- Scripts on: the rack ---------- */
+.binder.is-live {
+  --bw: 660px;
+  --bh: 470px;
+  --pad: 40px;
+  --persp: 1800px;
+  --paper: #f7f5f0;
+  --edge: #c9c3b6;
+}
+
+.binder.is-live .leaves {
+  position: relative;
+  height: calc(var(--bh) + 56px);
+  perspective: var(--persp);
+  perspective-origin: 50% 30%;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.binder.is-live .leaves.is-drag {
+  cursor: grabbing;
+}
+
+.binder.is-live .rack {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.binder.is-live .leaf {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: var(--bw);
+  height: var(--bh);
+  margin: 0 0 0 calc(var(--bw) / -2);
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-style: preserve-3d;
+}
+
+/* The thickness of the board: a stone plate a few pixels behind it, seen at the sides as it turns. */
+.binder.is-live .leaf::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--edge);
+  transform: translateZ(-4px);
+}
+
+.binder.is-live .leaf-hub::before {
+  background: var(--charcoal);
+}
+
+.binder.is-live .board {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid rgba(26, 24, 20, .16);
+  color: var(--ink);
+  transition: transform var(--quick) var(--ease);
+}
+
+.binder.is-live .leaf-hub .board {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.binder.is-live .shade,
+.binder.is-live .glint {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.binder.is-live .shade {
+  inset: 0;
+  background: var(--ink);
+}
+
+.binder.is-live .glint {
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 36%;
+  background: #fff;
+  filter: blur(22px);
+}
+
+.binder.is-live .rack-shadow {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--bh) + 4px);
+  width: calc(var(--bw) * 1.04);
+  height: 22px;
+  background: var(--ink);
+  opacity: .2;
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+/* A side face answers the hand: it is a button over the whole board, and the board eases toward the visitor. */
+.binder.is-live .leaves.is-drag,
+.binder.is-live .leaves.is-drag * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.binder.is-live .hit {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translateZ(24px);
+}
+
+.binder.is-live .leaf:not(.is-front) .hit {
+  display: block;
+}
+
+@media (hover: hover) {
+  .binder.is-live .hit:hover ~ .board {
+    transform: translateZ(14px);
+  }
+}
+
+/* The tag sits in the same place on every face. */
+.binder.is-live .board .piece-tag {
+  position: absolute;
+  z-index: 1;
+  top: 15px;
+  left: var(--pad);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 400 12px/1.4 var(--mono);
+  color: var(--charcoal);
+}
+
+.binder.is-live .board .leaf-name {
+  font-size: 40px;
+  line-height: 1.05;
+}
+
+/* ----- The Desk ----- */
+.binder.is-live .leaf-desk .board > [data-pane] {
+  position: absolute;
+  inset: 0;
+}
+
+.binder.is-live .leaf-desk[data-desk="rest"] [data-pane="ask"],
+.binder.is-live .leaf-desk[data-desk="rest"] [data-pane="app"],
+.binder.is-live .leaf-desk[data-desk="ask"] [data-pane="rest"],
+.binder.is-live .leaf-desk[data-desk="ask"] [data-pane="app"],
+.binder.is-live .leaf-desk[data-desk="app"] [data-pane="rest"],
+.binder.is-live .leaf-desk[data-desk="app"] [data-pane="ask"] {
+  display: none;
+}
+
+.binder.is-live .desk-rest {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 0 var(--pad);
+  text-align: center;
+}
+
+.binder.is-live .desk-rest .desk-icon {
+  --tile: 280px;
+  margin-bottom: 18px;
+}
+
+.binder.is-live .desk-rest .leaf-name {
+  font-size: 34px;
+}
+
+.binder.is-live .desk-rest .leaf-line {
+  margin: 6px 0 0;
+  max-width: none;
+  font-size: 17px;
+}
+
+.binder.is-live .desk-ask {
+  display: grid;
+  align-content: start;
+  padding: 40px var(--pad) 0;
+}
+
+.binder.is-live .desk-ask .leaf-name {
+  margin: 0 0 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.binder.is-live .desk-ask .ask {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px 36px;
+  max-width: none;
+}
+
+.binder.is-live .desk-ask .solid {
+  align-self: end;
+}
+
+.binder.is-live .desk-ask .ask-field input {
+  height: 46px;
+  font-size: 24px;
+}
+
+.binder.is-live .leaf-desk[data-desk="ask"] .desk-ask,
+.binder.is-live .leaf-desk[data-desk="app"] .desk-appwrap {
+  animation: grow 300ms var(--ease) both;
+  transform-origin: 50% 42%;
+}
+
+.binder.is-live .leaf-desk[data-desk="rest"] .desk-rest {
+  animation: shrink 300ms var(--ease) both;
+  transform-origin: 50% 42%;
+}
+
+@keyframes grow {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes shrink {
+  from { opacity: 0; transform: scale(2); }
+  to { opacity: 1; transform: none; }
+}
+
+.binder.is-live .piece-desk {
+  position: absolute;
+  inset: 40px var(--pad) 22px;
+  width: auto;
+  max-width: none;
+  grid-template-columns: 188px minmax(0, 1fr);
+  column-gap: 32px;
+}
+
+.binder.is-live .piece-desk .app-name {
+  font-size: 40px;
+}
+
+.binder.is-live .piece-desk .desk-foot {
+  margin-top: 0;
+}
+
+.binder.is-live .piece-desk .desk-head {
+  align-items: baseline;
+}
+
+.binder.is-live .piece-desk .desk-title {
+  font-size: 18px;
+}
+
+.binder.is-live .piece-desk .slot {
+  min-height: 44px;
+  padding: 0;
+  grid-template-columns: 3.2rem minmax(0, 1fr) 5.4rem;
+}
+
+.binder.is-live .piece-desk .slot-btn {
+  height: 36px;
+  padding: 0 1rem;
+}
+
+.binder.is-live .piece-desk .slot-who {
+  font-size: 12px;
+}
+
+/* ----- The client hub ----- */
+.binder.is-live .leaf-hub .board {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The hub before it has drawn: the same doorway the greeting stands in, empty, so the door never flashes blank. */
+.binder.is-live .hub-ph {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.binder.is-live .hub-ph .ph-door {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(233, 197, 142, .3);
+  background: #14110d;
+}
+.binder.is-live .hub-ph .ph-sill {
+  position: absolute;
+  left: 23px; right: 23px; bottom: 23px;
+  height: 11%;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(233, 197, 142, .45);
+  background: #2a2015;
+}
+.binder.is-live .hub-frame[data-ready] ~ .hub-ph { display: none; }
+
+.binder.is-live .leaf-hub .piece-hub {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.binder.is-live .leaf-hub .hub-frame {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  -webkit-mask-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAoCAYAAAA/tpB3AAAAJUlEQVR42r3MsREAIAgEsMDvP7A0MoR3dqkCt3Ea86DPQZCgwAISayRnoIz0zAAAAABJRU5ErkJggg==), url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGD4DwABBAEAgLvRWwAAAABJRU5ErkJggg==);
+  mask-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAoCAYAAAA/tpB3AAAAJUlEQVR42r3MsREAIAgEsMDvP7A0MoR3dqkCt3Ea86DPQZCgwAISayRnoIz0zAAAAABJRU5ErkJggg==), url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGD4DwABBAEAgLvRWwAAAABJRU5ErkJggg==);
+  -webkit-mask-size: 100% 40px, 100% calc(100% - 40px);
+  mask-size: 100% 40px, 100% calc(100% - 40px);
+  -webkit-mask-position: 0 100%, 0 0;
+  mask-position: 0 100%, 0 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.binder.is-live:not(.is-open) .leaf-hub .hub-frame {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.binder.is-live .hub-frame.is-arriving {
+  animation: arrive 240ms var(--ease) both;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ----- Behind the scenes ----- */
+.binder.is-live .leaf-behind .board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  align-content: start;
+  padding: 40px var(--pad) 76px;
+}
+
+.binder.is-live .behind,
+.binder.is-live .behind .part,
+.binder.is-live .piece-index {
+  display: contents;
+}
+
+.binder.is-live .leaf-behind .leaf-name {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 34px;
+}
+
+.binder.is-live .leaf-behind .part-line {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 6px 0 14px;
+  font-size: 15px;
+}
+
+.binder.is-live .piece-index .piece-title {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  font-size: 17px;
+  align-self: baseline;
+}
+
+.binder.is-live .piece-index .piece-count {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  align-self: end;
+  padding-bottom: 6px;
+  text-align: right;
+}
+
+.binder.is-live .piece-index .piece-filters {
+  grid-column: 1;
+  grid-row: 4;
+  margin: 10px 0 12px;
+}
+
+.binder.is-live .piece-index .piece-filter {
+  min-height: 44px;
+  padding: 0 1.3rem;
+}
+
+.binder.is-live .piece-index .piece-foot {
+  grid-column: 2;
+  grid-row: 4;
+  align-self: center;
+  margin: 0;
+}
+
+.binder.is-live .piece-index .piece-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.binder.is-live .piece-index .piece-list,
+.binder.is-live .piece-index .piece-empty {
+  grid-column: 1 / -1;
+  grid-row: 5;
+}
+
+.binder.is-live .piece-index .piece-list {
+  margin: 0;
+  min-height: 0;
+  overflow-y: auto;
+  align-self: stretch;
+}
+
+.binder.is-live .piece-index .piece-row {
+  min-height: 52px;
+  padding: 4px 0;
+  grid-template-columns: 5.6rem minmax(0, 1fr) auto;
+}
+
+.binder.is-live .piece-index .piece-text {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.binder.is-live .piece-index .piece-empty {
+  margin: 14px 0 0;
+}
+
+/* The AMOS strip along the foot of the board. */
+.binder.is-live .piece-amos {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 66px;
+  max-width: none;
+  border-top: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.binder.is-live .amos-sheet {
+  flex: 1;
+  min-width: 0;
+}
+
+.binder.is-live .amos-sheet .piece-tag,
+.binder.is-live .amos-sheet .amos-line,
+.binder.is-live .amos-sheet .amos-summary,
+.binder.is-live .amos-readout .amos-row:nth-child(n+4),
+.binder.is-live .amos-readout .amos-status {
+  display: none;
+}
+
+.binder.is-live .amos-readout {
+  display: flex;
+  gap: 36px;
+}
+
+.binder.is-live .amos-readout .amos-row {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.binder.is-live .amos-readout dt {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.binder.is-live .amos-readout .amos-value {
+  font-size: 16px;
+  text-align: left;
+}
+
+.binder.is-live .piece-amos .amos-foot {
+  flex: none;
+  margin: 0;
+  gap: 4px 20px;
+  flex-wrap: nowrap;
+}
+
+.binder.is-live .piece-amos .amos-btn {
+  height: 44px;
+  padding: 0 1.3rem;
+  white-space: nowrap;
+}
+
+.binder.is-live .amos-more {
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 15px/1 var(--sans);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.binder.is-live .amos-more:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .binder.is-live .amos-more:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.binder.is-live .piece-amos .amos-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* Open: the whole readout rises over the list. */
+.binder.is-live .piece-amos[data-open="true"] .amos-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  z-index: 4;
+  box-sizing: border-box;
+  padding: 16px 0 10px;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  max-height: 270px;
+  overflow-y: auto;
+}
+
+.binder.is-live .piece-amos[data-open="true"] .amos-sheet .piece-tag {
+  display: block;
+  position: static;
+  margin: 0 0 4px;
+}
+
+.binder.is-live .piece-amos[data-open="true"] .amos-sheet .amos-line {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.binder.is-live .piece-amos[data-open="true"] .amos-sheet .amos-summary {
+  display: block;
+  margin-top: 6px;
+}
+
+.binder.is-live .piece-amos[data-open="true"] .amos-readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 32px;
+}
+
+.binder.is-live .piece-amos[data-open="true"] .amos-readout .amos-row {
+  display: block;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--stone);
+}
+
+.binder.is-live .piece-amos[data-open="true"] .amos-readout .amos-status {
+  display: block;
+  font-size: 12px;
+}
+
+.binder.is-live .piece-amos[data-open="true"] .amos-readout .amos-status:empty {
+  display: none;
+}
+
+/* The row of controls under the rack stays put. */
+.binder.is-live .binder-bar {
+  margin-top: 8px;
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 700px) {
+  .binder.is-live {
+    --bw: clamp(272px, calc(100vw - 72px), 360px);
+    --bh: clamp(400px, calc(100svh - 150px), 520px);
+    --pad: 20px;
+    --persp: 1200px;
+  }
+
+  .binder.is-live .leaves {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .systems main {
+    padding-top: 3vh;
+  }
+
+  .binder.is-live .board .leaf-name,
+  .binder.is-live .piece-desk .app-name {
+    font-size: 30px;
+  }
+
+  .binder.is-live .desk-rest .desk-icon {
+    --tile: 200px;
+  }
+
+  .binder.is-live .desk-rest .leaf-name {
+    font-size: 28px;
+  }
+
+  .binder.is-live .desk-rest .leaf-line {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .binder.is-live .desk-ask .ask {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .binder.is-live .desk-ask .solid {
+    align-self: start;
+  }
+
+  .binder.is-live .piece-desk {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+    inset: 40px var(--pad) 12px;
+  }
+
+  .binder.is-live .piece-desk .slot {
+    grid-template-columns: 2.8rem minmax(0, 1fr) 4.6rem;
+    column-gap: .4rem;
+  }
+
+  .binder.is-live .piece-desk .slot-body {
+    padding-left: .9rem;
+  }
+
+  .binder.is-live .leaf-behind .board {
+    grid-template-rows: auto auto auto auto auto minmax(0, 1fr);
+    padding-top: 36px;
+    padding-bottom: 104px;
+  }
+
+  .binder.is-live .leaf-behind .leaf-name {
+    grid-column: 1 / -1;
+  }
+
+  .binder.is-live .piece-index .piece-title {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .binder.is-live .leaf-behind .part-line {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .binder.is-live .piece-index .piece-count {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    align-self: start;
+    padding-bottom: 0;
+    text-align: left;
+    margin: 2px 0 0;
+    font-size: 12px;
+  }
+
+  .binder.is-live .piece-index .piece-filters {
+    grid-row: 5;
+    gap: 4px;
+    margin: 8px 0 8px;
+  }
+
+  .binder.is-live .piece-index .piece-filters {
+    gap: 2px;
+  }
+
+  .binder.is-live .piece-index .piece-filter {
+    padding: 0 .5rem;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 14px;
+  }
+
+  .binder.is-live .piece-index .piece-foot {
+    margin-left: 6px;
+  }
+
+  .binder.is-live .piece-index .piece-reset {
+    font-size: 14px;
+  }
+
+  .binder.is-live .piece-index .piece-foot {
+    grid-row: 5;
+  }
+
+  .binder.is-live .piece-index .piece-list,
+  .binder.is-live .piece-index .piece-empty {
+    grid-row: 6;
+  }
+
+
+  .binder.is-live .piece-index .piece-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: .6rem;
+    min-height: 0;
+    padding: 6px 0;
+  }
+
+  .binder.is-live .piece-index .piece-level {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 12px;
+    color: var(--charcoal);
+  }
+
+  .binder.is-live .piece-index .piece-text {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .binder.is-live .piece-index .piece-mark {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .binder.is-live .piece-amos {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 2px;
+    height: 96px;
+    padding-top: 6px;
+  }
+
+  .binder.is-live .amos-readout {
+    gap: 14px;
+    justify-content: space-between;
+  }
+
+  .binder.is-live .amos-readout .amos-value {
+    font-size: 14px;
+  }
+
+  .binder.is-live .piece-amos .amos-foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .binder.is-live .piece-amos[data-open="true"] .amos-readout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .binder.is-live .piece-amos[data-open="true"] .amos-sheet {
+    max-height: 290px;
+  }
+}
+
+@media (max-width: 350px) {
+  .binder.is-live .piece-index .piece-title {
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .binder.is-live .piece-index .piece-filter {
+    padding: 0 .35rem;
+    min-width: 40px;
+    font-size: 13px;
+  }
+
+  .binder.is-live .piece-index .piece-reset {
+    font-size: 13px;
+  }
+
+  .binder.is-live .amos-more,
+  .binder.is-live .amos-btn {
+    font-size: 13px;
+  }
+
+  .binder.is-live .amos-btn {
+    padding-left: .8rem;
+    padding-right: .8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .binder.is-live .leaf-desk .desk-ask,
+  .binder.is-live .leaf-desk .desk-appwrap,
+  .binder.is-live .leaf-desk .desk-rest,
+  .binder.is-live .hub-frame.is-arriving {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .binder *,
+  .binder *::before,
+  .binder *::after {
+    transition: none !important;
+  }
+}
+
+/* Scripts off: one still thing per leaf. The hub shows its picture, the Desk shows its icon and line. */
+.binder:not(.is-live) .hub-frame { display: none; }
+.hub-still { display: block; width: 100%; height: auto; margin-top: .8rem; background: var(--ink); }
+.binder:not(.is-live) .desk-ask,
+.binder:not(.is-live) .desk-appwrap { display: none; }
+.binder:not(.is-live) .desk-icon { cursor: default; pointer-events: none; }
+.binder:not(.is-live) .hub-still { margin-top: 0; }
+
+/* ----- Findings window: whole rows, a soft edge where more follow ----- */
+.binder.is-live .piece-index .piece-list {
+  position: relative;
+  scroll-snap-type: y mandatory;
+}
+.binder.is-live .piece-index .piece-list .piece-row {
+  scroll-snap-align: start;
+}
+.binder.is-live .piece-index .piece-list[data-fit="more"] {
+  align-self: start;
+  padding-bottom: 0;
+  -webkit-mask-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAoCAYAAAA/tpB3AAAAJUlEQVR42r3MsREAIAgEsMDvP7A0MoR3dqkCt3Ea86DPQZCgwAISayRnoIz0zAAAAABJRU5ErkJggg==), url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGD4DwABBAEAgLvRWwAAAABJRU5ErkJggg==);
+  mask-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAoCAYAAAA/tpB3AAAAJUlEQVR42r3MsREAIAgEsMDvP7A0MoR3dqkCt3Ea86DPQZCgwAISayRnoIz0zAAAAABJRU5ErkJggg==), url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGD4DwABBAEAgLvRWwAAAABJRU5ErkJggg==);
+  -webkit-mask-size: 100% 20px, 100% calc(100% - 20px);
+  mask-size: 100% 20px, 100% calc(100% - 20px);
+  -webkit-mask-position: 0 100%, 0 0;
+  mask-position: 0 100%, 0 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.binder.is-live .piece-index .piece-list[data-fit="more"]::after {
+  content: "";
+  display: block;
+  height: 20px;
+  scroll-snap-align: end;
+}
+
+/* ---------- Open: the front face fills the window ---------- */
+html.rack-open,
+html.rack-open body {
+  overflow: hidden;
+}
+
+.binder.is-live .rack-backdrop {
+  display: none;
+}
+
+.binder.is-live.is-open {
+  position: relative;
+  z-index: 200;
+}
+
+.binder.is-live.is-open .rack-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+.binder.is-live.is-open.is-grow .rack-backdrop,
+.binder.is-live.is-open.is-full .rack-backdrop {
+  opacity: 1;
+}
+
+.binder.is-live.is-open .leaves,
+.binder.is-live.is-open .rack,
+.binder.is-live.is-open .leaf {
+  perspective: none;
+  transform: none;
+  transform-style: flat;
+  overflow: visible;
+  filter: none;
+  will-change: auto;
+}
+
+.binder.is-live.is-open .leaf:not(.is-front) {
+  visibility: hidden;
+}
+
+.binder.is-live.is-open .leaf::before,
+.binder.is-live.is-open .shade,
+.binder.is-live.is-open .glint,
+.binder.is-live.is-open .rack-shadow,
+.binder.is-live.is-open .hit {
+  display: none;
+}
+
+.binder.is-live.is-open .board {
+  position: fixed;
+  inset: auto;
+  z-index: 3;
+  transition: none;
+  cursor: auto;
+}
+
+.binder.is-live.is-open .board.is-growing {
+  transition:
+    left 340ms cubic-bezier(.2, .8, .2, 1),
+    top 340ms cubic-bezier(.2, .8, .2, 1),
+    width 340ms cubic-bezier(.2, .8, .2, 1),
+    height 340ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.binder.is-live.is-open.is-grow .board > * {
+  opacity: 0;
+}
+
+.binder.is-live.is-open .board > * {
+  transition: opacity 120ms var(--ease);
+}
+
+.binder.is-live.is-open .binder-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  height: 64px;
+  margin: 0;
+  padding: 0 max(12px, env(safe-area-inset-left));
+  justify-content: center;
+  gap: .4rem 1rem;
+  background: var(--paper);
+  border-top: 1px solid rgba(26, 24, 20, .16);
+}
+
+.binder.is-live.is-open .binder-bar .start {
+  display: none;
+}
+
+.binder.is-live .binder-bar .back {
+  order: 2;
+}
+
+.binder.is-live .binder-bar .back[hidden] {
+  display: none;
+}
+
+.binder.is-live.is-open .binder-bar .back {
+  order: 3;
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .binder.is-live.is-open .board.is-growing,
+  .binder.is-live.is-open .rack-backdrop {
+    transition: none;
+  }
+}
+
+/* Open: Behind shows every finding and every reading, and the face scrolls inside itself. */
+.binder.is-live.is-open .leaf-behind .board {
+  overflow-y: auto;
+  padding-bottom: 28px;
+  grid-template-rows: auto auto auto auto max-content max-content;
+  align-content: start;
+}
+
+.binder.is-live.is-open .piece-index .piece-list {
+  height: auto !important;
+  max-height: none !important;
+  min-height: min-content;
+  overflow: visible;
+  scroll-snap-type: none;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.binder.is-live.is-open .piece-index .piece-list[data-fit]::after {
+  display: none;
+}
+
+.binder.is-live.is-open .piece-amos {
+  position: static;
+  grid-column: 1 / -1;
+  grid-row: 6;
+  display: block;
+  height: auto;
+  margin-top: 18px;
+  padding-top: 14px;
+}
+
+.binder.is-live.is-open .piece-amos .amos-sheet {
+  position: static;
+  max-height: none;
+  padding: 0;
+}
+
+.binder.is-live.is-open .piece-amos .amos-sheet .amos-line,
+.binder.is-live.is-open .piece-amos .amos-sheet .amos-summary,
+.binder.is-live.is-open .piece-amos .amos-more {
+  display: none;
+}
+
+.binder.is-live.is-open .piece-amos .amos-sheet .piece-tag {
+  display: none;
+}
+
+.binder.is-live.is-open .piece-amos .amos-readout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 28px;
+}
+
+.binder.is-live.is-open .piece-amos .amos-readout .amos-row {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.binder.is-live.is-open .piece-amos .amos-readout .amos-row:nth-child(n+4) {
+  display: block;
+}
+
+.binder.is-live.is-open .piece-amos .amos-readout .amos-status {
+  display: block;
+  font-size: 12px;
+}
+
+.binder.is-live.is-open .piece-amos .amos-readout .amos-status:empty {
+  display: none;
+}
+
+.binder.is-live.is-open .piece-amos .amos-foot {
+  margin-top: 14px;
+}
+
+@media (max-width: 700px) {
+  .binder.is-live.is-open .piece-amos .amos-readout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Open: the Desk's ask sits in the middle of the window on a wide screen. */
+@media (min-width: 701px) {
+  .binder.is-live.is-open .desk-ask {
+    align-content: center;
+    justify-content: center;
+    grid-template-columns: min(calc(720px / var(--z, 1)), 100%);
+    padding-bottom: 6vh;
+  }
+
+  .binder.is-live.is-open .desk-ask .leaf-name {
+    font-size: 46px;
+    line-height: 1.25;
+    padding-bottom: .1em;
+    margin-bottom: 24px;
+  }
+
+  .binder.is-live.is-open .desk-ask .ask {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .binder.is-live.is-open .desk-ask .ask-field input {
+    height: 62px;
+    font-size: 34px;
+  }
+
+  .binder.is-live.is-open .desk-ask .solid {
+    justify-self: start;
+    align-self: auto;
+  }
+
+  .binder.is-live.is-open .piece-desk {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(calc(980px / var(--z, 1)), calc(100% - 2 * var(--pad)));
+  }
+}
+
+@media (max-width: 700px) {
+  .binder.is-live.is-open .leaf-behind .board {
+    grid-template-rows: auto auto auto auto auto max-content max-content;
+    padding-bottom: 28px;
+  }
+
+  .binder.is-live.is-open .piece-index .piece-list {
+    grid-row: 6;
+  }
+
+  .binder.is-live.is-open .piece-amos {
+    grid-row: 7;
+  }
+}
+
+/* A short phone: the Today board shows fewer, whole rows while it rests. */
+@media (max-width: 700px) and (max-height: 700px) {
+  .binder.is-live:not(.is-open) .piece-desk .slot:nth-child(n+7) {
+    display: none;
+  }
+}
+
+/* A short phone: Behind rests with the title, filters and findings, and no spare lines. */
+@media (max-width: 700px) and (max-height: 700px) {
+  .binder.is-live:not(.is-open) .leaf-behind .part-line,
+  .binder.is-live:not(.is-open) .piece-index .piece-count {
+    display: none;
+  }
+
+  .binder.is-live:not(.is-open) .leaf-behind .board {
+    padding-top: 30px;
+  }
+
+  .binder.is-live:not(.is-open) .piece-index .piece-title {
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .binder.is-live .piece-index .piece-filter {
+    padding: 0 .4rem;
+    font-size: 13px;
+  }
+
+  .binder.is-live .piece-index .piece-reset {
+    font-size: 13px;
+  }
+
+  .binder.is-live .piece-index .piece-foot {
+    margin-left: 2px;
+  }
+
+  .binder.is-live .piece-index .piece-filters {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .binder.is-live .piece-index .piece-filter {
+    white-space: nowrap;
+  }
+
+  .binder.is-live .piece-index .piece-row {
+    padding: 3px 0;
+  }
+
+  .binder.is-live .piece-index .piece-text {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .binder.is-live .piece-index .piece-level {
+    font-size: 11px;
+  }
+
+  .binder.is-live .piece-index .piece-mark {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .binder.is-live .piece-index .piece-filter {
+    padding: 0 .3rem;
+    font-size: 12.5px;
+  }
+
+  .binder.is-live .piece-index .piece-filters {
+    gap: 2px;
+  }
+
+  .binder.is-live .piece-index .piece-reset {
+    font-size: 12.5px;
+  }
+
+  .binder.is-live .piece-index .piece-foot {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .binder.is-live .piece-index .piece-filter {
+    min-width: 44px;
+    flex: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .binder.is-live .piece-index .piece-filter,
+  .binder.is-live .piece-index .piece-reset {
+    min-height: 44px;
+  }
+}
+
+/* Round two: Start again clear of the filters at 320; Today open reads as one block. */
+@media (max-width: 360px) {
+  .binder.is-live .piece-index .piece-filter {
+    padding: 0 .1rem;
+    min-width: 44px;
+    font-size: 12px;
+  }
+
+  .binder.is-live .piece-index .piece-filters {
+    gap: 0;
+    min-width: max-content;
+  }
+
+  .binder.is-live .piece-index .piece-reset {
+    font-size: 12px;
+  }
+
+  .binder.is-live .piece-index .piece-foot {
+    margin-left: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .binder.is-live.is-open .piece-desk {
+    align-content: start;
+  }
+}
+
+@media (min-width: 701px) {
+  .binder.is-live.is-open .piece-desk {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    column-gap: 24px;
+    row-gap: 14px;
+  }
+
+  .binder.is-live.is-open .piece-desk .desk-side,
+  .binder.is-live.is-open .piece-desk .desk-foot {
+    display: contents;
+  }
+
+  .binder.is-live.is-open .piece-desk .app-name {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .binder.is-live.is-open .piece-desk .desk-reset {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .binder.is-live.is-open .piece-desk .desk-main {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .binder.is-live.is-open .piece-desk .desk-live {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
+/* ----- Wire on the rack: the open face is measured from above the board, never in its way ----- */
+.xray.rack-fixed{position:fixed;inset:0;z-index:300}
+.xray .xl{pointer-events:none}

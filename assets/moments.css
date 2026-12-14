@@ -1,0 +1,16 @@
+/* The Sent page: the corner is shown closed (a flat sheet over the recess) when nothing will fold it:
+   reduced motion, scripts off, or the sealed class from moments.js. The open still stays the starting picture
+   for a first arrival, because the scene folds it from there. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  main.sent ~ .corner {
+    background: image-set(url("/axiel-festive-preview/assets/brand/corner-closed.webp") type("image/webp"), url("/axiel-festive-preview/assets/brand/corner-closed.png") type("image/png")) right bottom/100% 100% no-repeat;
+  }
+}
+
+html.corner-sealed main.sent ~ .corner {
+  background: image-set(url("/axiel-festive-preview/assets/brand/corner-closed.webp") type("image/webp"), url("/axiel-festive-preview/assets/brand/corner-closed.png") type("image/png")) right bottom/100% 100% no-repeat;
+}
+
+html.corner-sealed main.sent ~ .corner canvas {
+  display: none;
+}

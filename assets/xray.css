@@ -1,0 +1,13 @@
+/* Wire: the switch in the footer and the measured drawing it lays over the page. Nothing here changes the page when Wire is off. */
+.foot .wire{font:400 11px/1.4 var(--mono);color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-thickness var(--quick) var(--ease)}
+.foot .wire[aria-pressed="true"]{font-weight:600;text-decoration-thickness:2px}
+@media (hover:hover){.foot .wire:hover{text-decoration-thickness:2px}}
+@media (max-width:700px){.foot .wire{padding:14.4px 0;margin:-14.4px 0}}
+
+/* The drawing sits over the page, under the turned corner, and never takes a click. */
+.xray{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity var(--quick) var(--ease)}
+.xray.on{opacity:1}
+.xray .xl{position:absolute;background:var(--rust)}
+.xray .xt{position:absolute;height:12px;font:400 10px/12px var(--mono);letter-spacing:0;color:var(--rust);white-space:nowrap}
+.xray .xb{background:var(--cream);padding:0 5px;text-align:center}
+@media (prefers-reduced-motion: reduce){.xray{transition:none}}
